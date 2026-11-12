@@ -92,6 +92,9 @@ WhisperX `words` may omit timestamps for unalignable words. JSON leaves such fie
 - CUDA error: test `WHISPER_DEVICE=cpu` first and verify CUDA/PyTorch runtime.
 - Some speech languages require alignment models that are not preconfigured; retry with `align=false`.
 
+  [whisperx-local-fastapi-parallel.zip](https://github.com/user-attachments/files/34732906/whisperx-local-fastapi-parallel.zip)
+
+
 ## NestJS integration later
 
 NestJS can post multipart video or extracted audio to `POST /api/v1/captions/jobs`, store `jobId`, and poll `GET /api/v1/captions/jobs/{jobId}`. Don't expose FastAPI service directly to mobile in production.
