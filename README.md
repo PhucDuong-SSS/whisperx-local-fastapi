@@ -93,7 +93,22 @@ WhisperX `words` may omit timestamps for unalignable words. JSON leaves such fie
 - Some speech languages require alignment models that are not preconfigured; retry with `align=false`.
 
   [whisperx-local-fastapi-parallel.zip](https://github.com/user-attachments/files/34732906/whisperx-local-fastapi-parallel.zip)
+WHISPER_DEVICE=cpu
+WHISPER_MODEL=small
+WHISPER_COMPUTE_TYPE=int8
+WHISPER_BATCH_SIZE=2
 
+MAX_CONCURRENT_JOBS=2
+MAX_PENDING_JOBS=20
+WHISPER_THREADS_PER_JOB=2
+
+JOB_TIMEOUT_SECONDS=3600
+
+systemd-run --user --scope \
+  -p CPUQuota=200% \
+  -p MemoryMax=4G \
+  -p MemorySwapMax=0 \
+  -- ./run.sh
 
 ## NestJS integration later
 
